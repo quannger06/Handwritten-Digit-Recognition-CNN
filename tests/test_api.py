@@ -8,7 +8,6 @@ from PIL import Image
 
 from backend.api import create_app
 from backend.schemas import Prediction
-from src import config as c
 
 
 @pytest.mark.parametrize(
@@ -52,7 +51,6 @@ def test_recognition_and_history(client, drawing):
 def test_invalid_requests(client, drawing):
     for content, code in [
         (b"broken", 415),
-        (b"x" * (c.MAX_BYTES + 1), 413),
         (drawing[: len(drawing) // 2], 422),
     ]:
         assert (
@@ -72,6 +70,18 @@ def test_large_dimensions(client):
     buf = BytesIO()
     Image.new("1", (4000, 3001)).save(buf, format="PNG")
     assert client.post("/api/predict", files={"file": ("large.png", buf.getvalue())}).status_code == 413
+
+
+@pytest.mark.parametrize("endpoint", ["/api/predict", "/api/feature-maps"])
+def test_large_png_upload(client, drawing, endpoint):
+    with Image.open(BytesIO(drawing)) as image:
+        large = image.convert("RGB").resize((1536, 1536))
+    with BytesIO() as file:
+        large.save(file, format="PNG", compress_level=0)
+        assert file.tell() > 5 * 1024**2
+        file.seek(0)
+        reply = client.post(endpoint, files={"file": ("digit.png", file, "image/png")})
+    assert reply.status_code == 200, reply.text
 
 
 @pytest.mark.parametrize("corrupt", [False, True])

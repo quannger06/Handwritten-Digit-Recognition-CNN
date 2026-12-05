@@ -7,4 +7,5 @@
 <p class="card-note">The ten final logits correspond to digits 0–9. Inference applies softmax to display their scores.</p></section>
 <section class="card article stage-card"><h2>Feature maps</h2><p>Upload one digit to inspect the activations after each convolution and ReLU. Brighter pixels indicate stronger responses within that channel. Channels run from left to right, then top to bottom.</p>
 <label for="mapFile">Digit image (PNG or JPEG)</label> <input id="mapFile" type="file" accept="image/png,image/jpeg">
+<button type="button" id="removeMapFile" hidden>{{ icon('clear') }} Remove Image</button>
 <p id="mapStatus" role="status"></p><div class="charts" id="mapImages"></div></section>{% endblock %}

@@ -30,7 +30,7 @@ flowchart TD
 
 Hai khối Conv–ReLU–Pool biến tensor 1×28×28 thành 32×7×7. Phần classifier biến vector 1.568 chiều thành 64 rồi 10 logits. Sơ đồ và kích thước từng lớp được trang Architecture dựng bằng một lượt truyền qua chính các layer PyTorch.
 
-Jinja2 trả HTML, JavaScript quản lý nét bút theo tọa độ chuẩn hóa. Canvas được gửi dưới dạng PNG có alpha, upload được gửi dưới dạng multipart. FastAPI kiểm tra dung lượng và định dạng thật. Pillow xử lý EXIF, độ trong suốt, cực tính nền, crop, tỷ lệ và tâm khối lượng. Preview được tạo từ chính những ảnh trung gian đó. Suy luận dùng `eval()`, `inference_mode()` và một CPU thread. Kết quả chứa thời gian cho tiền xử lý và lượt forward riêng.
+Jinja2 trả HTML, JavaScript quản lý nét bút theo tọa độ chuẩn hóa. Canvas được gửi dưới dạng PNG có alpha, upload được gửi dưới dạng multipart. FastAPI chuyển tệp trực tiếp cho Pillow kiểm tra định dạng và số pixel. Pillow xử lý EXIF, độ trong suốt, cực tính nền, crop, tỷ lệ và tâm khối lượng. Preview được tạo từ chính những ảnh trung gian đó. Suy luận dùng `eval()`, `inference_mode()` và một CPU thread. Kết quả chứa thời gian cho tiền xử lý và lượt forward riêng.
 
 ## Lưu trữ và vòng đời
 

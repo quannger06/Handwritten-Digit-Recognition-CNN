@@ -24,7 +24,7 @@ const DigitVisionImage = (() => {
     return 0;
   }
   async function prepare(file) {
-    if (!file || file.size>5*1024*1024) throw Error("Choose a PNG or JPEG of 5 MiB or less.");
+    if (!file) throw Error("Choose a PNG or JPEG image.");
     const header = new Uint8Array(await file.slice(0,8).arrayBuffer());
     const png = [137,80,78,71,13,10,26,10].every((b,i)=>header[i]===b);
     if (!png && !(header[0]===255 && header[1]===216 && header[2]===255)) throw Error("Choose a PNG or JPEG image.");

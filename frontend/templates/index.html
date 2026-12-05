@@ -7,7 +7,10 @@
 <div class="card-body"><div class="input-switch" role="group" aria-label="Input method"><button id="drawMode" aria-pressed="true">{{ icon('pen') }} Draw digit</button><button id="uploadMode" aria-pressed="false">{{ icon('upload') }} Upload Image</button></div>
 <div id="drawPanel"><div class="drawing"><canvas aria-label="Drawing pad. Use Upload Image for keyboard input." id="pad" width="420" height="420"></canvas><div class="hint" id="hint">{{ icon('pen') }}<strong>Draw here</strong><span>Use your mouse, pen or finger</span></div></div>
 <div class="tools"><label for="width">Stroke <output id="widthVal">22</output></label><input id="width" type="range" min="8" max="44" value="22" aria-label="Stroke width"><button id="undo">{{ icon('undo') }} Undo</button><button id="clear">{{ icon('clear') }} Clear Canvas</button></div></div>
-<div id="uploadPanel" hidden><label id="drop" for="file">{{ icon('upload') }}<strong>Choose or drop an image</strong><span>PNG or JPEG · up to 5 MiB</span><input id="file" type="file" accept="image/png,image/jpeg"></label><img id="uploadPreview" alt="Selected image preview" hidden></div>
+<div id="uploadPanel" hidden>
+  <label id="drop" for="file">{{ icon('upload') }}<strong>Choose or drop an image</strong><span>PNG or JPEG</span><input id="file" type="file" accept="image/png,image/jpeg"></label>
+  <div id="selectedUpload" hidden><img id="uploadPreview" alt="Selected image preview"><button type="button" id="removeUpload">{{ icon('clear') }} Remove Image</button></div>
+</div>
 <button id="recognize" class="primary">{{ icon('scan') }} Recognize Digit {{ icon('arrow') }}</button><p id="notice" role="status" class="notice"></p></div></section>
 <section class="card"><div class="card-head"><span class="tile teal">{{ icon('bars') }}</span><div><h2>Prediction result</h2><p>Model output for the current input.</p></div></div>
 <div class="card-body"><div class="readout"><div><span class="small-label">Predicted digit</span><strong id="digit">—</strong></div><dl><dt>Confidence</dt><dd id="confidence">—</dd><dt>Inference time</dt><dd id="latency">—</dd></dl></div>

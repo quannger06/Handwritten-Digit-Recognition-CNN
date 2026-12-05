@@ -1,8 +1,8 @@
 """Decode a single glyph and align its contrast, scale and center with MNIST."""
 
 import base64
+from contextlib import nullcontext
 from io import BytesIO
-from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -19,28 +19,25 @@ class ImageInputError(ValueError):
 
 def decode_image(source):
     if isinstance(source, Image.Image):
-        image = source
+        opened = nullcontext(source)
     else:
-        if isinstance(source, (str, Path)):
-            if Path(source).stat().st_size > c.MAX_BYTES:
-                raise ImageInputError("Image exceeds the 5 MiB limit.", 413)
-            source = Path(source).read_bytes()
-        if len(source) > c.MAX_BYTES:
-            raise ImageInputError("Image exceeds the 5 MiB limit.", 413)
         try:
-            image = Image.open(BytesIO(source))
+            opened = Image.open(
+                BytesIO(source) if isinstance(source, (bytes, bytearray, memoryview)) else source
+            )
         except Image.DecompressionBombError as exc:
             raise ImageInputError("Image dimensions are too large.", 413) from exc
         except (OSError, UnidentifiedImageError) as exc:
             raise ImageInputError("Choose a valid PNG or JPEG image.", 415) from exc
-        if image.format not in ("PNG", "JPEG"):
+    with opened as image:
+        if not isinstance(source, Image.Image) and image.format not in ("PNG", "JPEG"):
             raise ImageInputError("Choose a PNG or JPEG image.", 415)
-    if image.width * image.height > c.MAX_PIXELS:
-        raise ImageInputError("Image exceeds 12 megapixels.", 413)
-    try:
-        return ImageOps.exif_transpose(image).convert("RGBA")
-    except (OSError, ValueError, SyntaxError) as exc:
-        raise ImageInputError("The image could not be decoded.") from exc
+        if image.width * image.height > c.MAX_PIXELS:
+            raise ImageInputError("Image exceeds 12 megapixels.", 413)
+        try:
+            return ImageOps.exif_transpose(image).convert("RGBA")
+        except (OSError, ValueError, SyntaxError) as exc:
+            raise ImageInputError("The image could not be decoded.") from exc
 
 
 def preprocess_image(source):

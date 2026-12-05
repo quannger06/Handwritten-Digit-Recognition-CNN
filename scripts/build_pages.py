@@ -50,7 +50,11 @@ def build(destination):
 
     def relative(match):
         attr, route = match.groups()
-        return f'{attr}="{routes.get(route, route.lstrip("/"))}"'
+        url = routes.get(route, route.lstrip("/"))
+        if attr == "src" and url.endswith(".js"):
+            source = FRONT / url.replace("runtime/", "pages/", 1)
+            url += "?v=" + hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+        return f'{attr}="{url}"'
 
     for page in STAGES:
         name = "index" if page == "recognition" else page

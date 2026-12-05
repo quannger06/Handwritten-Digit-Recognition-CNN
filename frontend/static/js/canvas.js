@@ -24,6 +24,7 @@ function resetResult() {
   }
   for (const img of document.querySelectorAll(".stages img")) {
     img.hidden = true;
+    img.removeAttribute("src");
     img.previousElementSibling.hidden = false;
   }
 }
@@ -92,18 +93,27 @@ function choose(file) {
   resetResult();
   upload = null;
   if (imageURL) URL.revokeObjectURL(imageURL);
-  byId("uploadPreview").hidden = true;
+  imageURL = "";
+  byId("uploadPreview").removeAttribute("src");
+  byId("selectedUpload").hidden = true;
   if (!file) return;
-  if (!["image/png","image/jpeg"].includes(file.type) || file.size > 5*1024*1024) {
-    message("Choose a PNG or JPEG image of 5 MiB or less.", true);
+  if (file.type && !["image/png","image/jpeg"].includes(file.type)) {
+    byId("file").value = "";
+    message("Choose a PNG or JPEG image.", true);
     return;
   }
   upload = file;
   imageURL = URL.createObjectURL(file);
   byId("uploadPreview").src = imageURL;
-  byId("uploadPreview").hidden = false;
+  byId("selectedUpload").hidden = false;
 }
 byId("file").onchange = e => choose(e.target.files[0]);
+byId("removeUpload").onclick = () => {
+  byId("file").value = "";
+  choose(null);
+  message("Image removed.");
+  byId("file").focus();
+};
 const drop = byId("drop");
 drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
 drop.ondragleave = () => drop.classList.remove("over");

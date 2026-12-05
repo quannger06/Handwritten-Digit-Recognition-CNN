@@ -81,9 +81,7 @@ def create_app(models=c.MODELS, metrics=c.METRICS, db_path=c.DB):
             raise HTTPException(
                 503, "Model Not Available. Train and select a checkpoint, then restart the server."
             )
-        if file.size is not None and file.size > c.MAX_BYTES:
-            raise HTTPException(413, "Image exceeds the 5 MiB limit.")
-        return model, file.file.read(c.MAX_BYTES + 1)
+        return model, file.file
 
     @app.post("/api/feature-maps")
     def activations(file: Annotated[UploadFile, File()]):
