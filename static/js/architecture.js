@@ -1,11 +1,16 @@
 /* Request real convolutional activations from the active checkpoint. */
 let selection = 0;
+byId("removeMapFile").onclick = () => {
+  byId("mapFile").value = "";
+  byId("mapFile").dispatchEvent(new Event("change"));
+  byId("mapFile").focus();
+};
 byId("mapFile").onchange = async event => {
   const current = ++selection;
   byId("mapImages").replaceChildren();
   const file = event.target.files[0];
+  byId("removeMapFile").hidden = !file;
   if (!file) { byId("mapStatus").textContent = ""; return; }
-  if (file.size > 5*1024*1024) { byId("mapStatus").textContent = "Choose an image of 5 MiB or less."; return; }
   byId("mapStatus").textContent = "Computing activations…";
   const body = new FormData();
   body.append("file", file);
