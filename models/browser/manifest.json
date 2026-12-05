@@ -1,0 +1,74 @@
+{
+  "architecture": "DigitCNN-v1",
+  "run_id": "8c45b0593e4441c5908e49d6a0dfc740",
+  "epoch": 8,
+  "mean": 0.1307,
+  "std": 0.3081,
+  "sha256": "b9f40f0ccab87f95b106d8ca4ef3e7f7c054c5e6338a9c980455c6af95c3dd97",
+  "tensors": {
+    "layers.0.weight": {
+      "offset": 0,
+      "shape": [
+        16,
+        1,
+        3,
+        3
+      ],
+      "size": 144
+    },
+    "layers.0.bias": {
+      "offset": 144,
+      "shape": [
+        16
+      ],
+      "size": 16
+    },
+    "layers.3.weight": {
+      "offset": 160,
+      "shape": [
+        32,
+        16,
+        3,
+        3
+      ],
+      "size": 4608
+    },
+    "layers.3.bias": {
+      "offset": 4768,
+      "shape": [
+        32
+      ],
+      "size": 32
+    },
+    "layers.7.weight": {
+      "offset": 4800,
+      "shape": [
+        64,
+        1568
+      ],
+      "size": 100352
+    },
+    "layers.7.bias": {
+      "offset": 105152,
+      "shape": [
+        64
+      ],
+      "size": 64
+    },
+    "layers.10.weight": {
+      "offset": 105216,
+      "shape": [
+        10,
+        64
+      ],
+      "size": 640
+    },
+    "layers.10.bias": {
+      "offset": 105856,
+      "shape": [
+        10
+      ],
+      "size": 10
+    }
+  }
+}

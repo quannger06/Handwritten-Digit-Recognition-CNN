@@ -1,0 +1,12 @@
+torch==2.7.1
+torchvision==0.22.1
+numpy
+pillow
+matplotlib
+seaborn
+pandas
+scikit-learn
+fastapi>=0.115,<1
+uvicorn
+jinja2
+python-multipart

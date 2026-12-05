@@ -1,0 +1,125 @@
+{
+  "architecture": "DigitCNN-v1",
+  "experiment": "augmented",
+  "run_id": "8c45b0593e4441c5908e49d6a0dfc740",
+  "layers": [
+    {
+      "name": "Conv2d",
+      "configuration": "Conv2d(1, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))",
+      "output": [
+        16,
+        28,
+        28
+      ],
+      "parameters": 160
+    },
+    {
+      "name": "ReLU",
+      "configuration": "ReLU()",
+      "output": [
+        16,
+        28,
+        28
+      ],
+      "parameters": 0
+    },
+    {
+      "name": "MaxPool2d",
+      "configuration": "MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+      "output": [
+        16,
+        14,
+        14
+      ],
+      "parameters": 0
+    },
+    {
+      "name": "Conv2d",
+      "configuration": "Conv2d(16, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))",
+      "output": [
+        32,
+        14,
+        14
+      ],
+      "parameters": 4640
+    },
+    {
+      "name": "ReLU",
+      "configuration": "ReLU()",
+      "output": [
+        32,
+        14,
+        14
+      ],
+      "parameters": 0
+    },
+    {
+      "name": "MaxPool2d",
+      "configuration": "MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+      "output": [
+        32,
+        7,
+        7
+      ],
+      "parameters": 0
+    },
+    {
+      "name": "Flatten",
+      "configuration": "Flatten(start_dim=1, end_dim=-1)",
+      "output": [
+        1568
+      ],
+      "parameters": 0
+    },
+    {
+      "name": "Linear",
+      "configuration": "Linear(in_features=1568, out_features=64, bias=True)",
+      "output": [
+        64
+      ],
+      "parameters": 100416
+    },
+    {
+      "name": "ReLU",
+      "configuration": "ReLU()",
+      "output": [
+        64
+      ],
+      "parameters": 0
+    },
+    {
+      "name": "Dropout",
+      "configuration": "Dropout(p=0.25, inplace=False)",
+      "output": [
+        64
+      ],
+      "parameters": 0
+    },
+    {
+      "name": "Linear",
+      "configuration": "Linear(in_features=64, out_features=10, bias=True)",
+      "output": [
+        10
+      ],
+      "parameters": 650
+    }
+  ],
+  "parameters": 105866,
+  "best_epoch": 8,
+  "epochs": 10,
+  "val_accuracy": 0.9923333333333333,
+  "training_seconds": 34.33804860000964,
+  "config": {
+    "seed": 42,
+    "dropout": 0.25,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "augmentation": true,
+    "device": "cuda",
+    "patience": 4,
+    "mean": 0.1307,
+    "std": 0.3081
+  },
+  "checkpoint_bytes": 1292538,
+  "weight_bytes": 423464
+}
