@@ -16,16 +16,19 @@ function message(text = "", error = false) {
 function resetResult() {
   revision++;
   message();
+  byId("predictionAnnouncement").textContent = "";
+  byId("waitingResult").hidden = false;
+  byId("predictionContent").hidden = true;
+  byId("preprocessing").hidden = true;
   for (const key of ["digit", "confidence", "latency"]) byId(key).textContent = "—";
   for (const row of document.querySelectorAll(".bar")) {
     row.classList.remove("winner");
     row.querySelector("i").style.width = "0%";
-    row.querySelector("output").textContent = "—";
+    row.querySelector("output").textContent = "";
   }
   for (const img of document.querySelectorAll(".stages img")) {
     img.hidden = true;
     img.removeAttribute("src");
-    img.previousElementSibling.hidden = false;
   }
 }
 function redraw() {
@@ -95,6 +98,8 @@ function choose(file) {
   if (imageURL) URL.revokeObjectURL(imageURL);
   imageURL = "";
   byId("uploadPreview").removeAttribute("src");
+  byId("fileName").textContent = "";
+  byId("drop").hidden = false;
   byId("selectedUpload").hidden = true;
   if (!file) return;
   if (file.type && !["image/png","image/jpeg"].includes(file.type)) {
@@ -105,7 +110,11 @@ function choose(file) {
   upload = file;
   imageURL = URL.createObjectURL(file);
   byId("uploadPreview").src = imageURL;
+  byId("fileName").textContent = file.name;
+  const pickerHadFocus = document.activeElement === byId("file");
+  byId("drop").hidden = true;
   byId("selectedUpload").hidden = false;
+  if (pickerHadFocus) byId("removeUpload").focus();
 }
 byId("file").onchange = e => choose(e.target.files[0]);
 byId("removeUpload").onclick = () => {
@@ -115,9 +124,10 @@ byId("removeUpload").onclick = () => {
   byId("file").focus();
 };
 const drop = byId("drop");
-drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
-drop.ondragleave = () => drop.classList.remove("over");
-drop.ondrop = e => {
+const uploadPanel = byId("uploadPanel");
+uploadPanel.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+uploadPanel.ondragleave = () => drop.classList.remove("over");
+uploadPanel.ondrop = e => {
   e.preventDefault(); drop.classList.remove("over"); byId("file").value = "";
   choose(e.dataTransfer.files[0]);
 };
@@ -127,6 +137,7 @@ byId("recognize").onclick = async () => {
   if (mode === "canvas" && !strokes.length) return message("Draw a digit first.", true);
   if (mode === "upload" && !upload) return message("Choose an image first.", true);
   const submitted = revision;
+  const source = mode;
   busy = true;
   byId("recognize").disabled = true;
   message("Recognizing digit…");
@@ -134,7 +145,7 @@ byId("recognize").onclick = async () => {
     const file = mode === "upload" ? upload : await new Promise(resolve => pad.toBlob(resolve, "image/png"));
     const form = new FormData();
     form.append("file", file, file.name || "drawing.png");
-    form.append("source", mode);
+    form.append("source", source);
     const result = await api("/api/predict", {method:"POST", body:form});
     if (revision !== submitted) return;
     byId("digit").textContent = result.prediction;
@@ -150,9 +161,16 @@ byId("recognize").onclick = async () => {
       const img = byId("stage-"+key);
       img.src = url;
       img.hidden = false;
-      img.previousElementSibling.hidden = true;
     }
-    message(result.low_confidence ? "Low confidence. Try rewriting the digit with clearer strokes." : "Recognition saved to history.");
+    byId("waitingResult").hidden = true;
+    byId("predictionContent").hidden = false;
+    byId("preprocessing").hidden = false;
+    byId("predictionAnnouncement").textContent = "Predicted digit " + result.prediction + ", confidence " + byId("confidence").textContent;
+    const heading = byId("resultTitle");
+    if (matchMedia("(max-width: 760px)").matches && heading.getBoundingClientRect().top >= innerHeight) {
+      heading.scrollIntoView({block: "start"});
+    }
+    message(result.low_confidence ? "Low confidence. Try a clearer digit." : "");
   } catch (err) {
     if (revision === submitted) message(err.message, true);
   } finally {
