@@ -30,4 +30,4 @@ Thay `digit.png` bằng ảnh hiện có. `sort` nhận newest, oldest, confiden
 - `low_confidence` báo điểm dưới 0,75. Confidence chưa được hiệu chuẩn bằng một bộ dữ liệu độc lập.
 - `inference_time_ms` chỉ đo lượt truyền qua CNN, `preprocessing_time_ms` đo việc giải mã và chuẩn hóa. Cả hai loại trừ thời gian truyền qua HTTP, tạo preview và ghi SQLite.
 - `previews` gồm original, grayscale, cropped, final dưới dạng data URL PNG. `id` liên kết kết quả với hàng trong SQLite, thời gian lưu UTC.
-- API đọc trực tiếp từ tệp tải lên, không đặt trần số byte. Ảnh vượt 12 megapixel trả 413. Tệp không nhận diện được hoặc sai định dạng trả 415. Ảnh trống, ảnh giải mã lỗi hoặc input sai schema trả 422. Thiếu checkpoint hợp lệ trả 503. Chi tiết nằm ở trường `detail`.
+- API đọc trực tiếp từ tệp tải lên và tự thu nhỏ ảnh lớn theo tỉ lệ. Tệp không nhận diện được hoặc sai định dạng trả 415. Ảnh trống, ảnh giải mã lỗi hoặc input sai schema trả 422. Thiếu checkpoint hợp lệ trả 503. Chi tiết nằm ở trường `detail`.

@@ -3,11 +3,12 @@
 import base64
 from contextlib import nullcontext
 from io import BytesIO
+from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps, UnidentifiedImageError
+import pyvips
+from PIL import Image, ImageOps
 
-from . import config as c
 from .dataset import NORMALIZE
 
 
@@ -18,31 +19,46 @@ class ImageInputError(ValueError):
 
 
 def decode_image(source):
+    """Return an oriented working image, downsampling large files during decoding."""
+    side = 1024
     if isinstance(source, Image.Image):
-        opened = nullcontext(source)
+        image = source.copy()
+        image.thumbnail((side, side), Image.Resampling.LANCZOS)
+        return ImageOps.exif_transpose(image).convert("RGBA")
+    if isinstance(source, (str, Path)):
+        try:
+            opened = Path(source).open("rb")
+        except OSError as exc:
+            raise ImageInputError("Could not open the image.", 415) from exc
+    elif isinstance(source, (bytes, bytearray, memoryview)):
+        opened = BytesIO(source)
     else:
-        try:
-            opened = Image.open(
-                BytesIO(source) if isinstance(source, (bytes, bytearray, memoryview)) else source
-            )
-        except Image.DecompressionBombError as exc:
-            raise ImageInputError("Image dimensions are too large.", 413) from exc
-        except (OSError, UnidentifiedImageError) as exc:
-            raise ImageInputError("Choose a valid PNG or JPEG image.", 415) from exc
-    with opened as image:
-        if not isinstance(source, Image.Image) and image.format not in ("PNG", "JPEG"):
+        opened = nullcontext(source)
+    with opened as stream:
+        stream.seek(0)
+        header = stream.read(8)
+        if header != b"\x89PNG\r\n\x1a\n" and not header.startswith(b"\xff\xd8\xff"):
             raise ImageInputError("Choose a PNG or JPEG image.", 415)
-        if image.width * image.height > c.MAX_PIXELS:
-            raise ImageInputError("Image exceeds 12 megapixels.", 413)
+        stream.seek(0)
+        reader = pyvips.SourceCustom()
+        reader.on_read(stream.read)
+        reader.on_seek(stream.seek)
         try:
-            return ImageOps.exif_transpose(image).convert("RGBA")
-        except (OSError, ValueError, SyntaxError) as exc:
+            # libvips autorotates and can use JPEG shrink-on-load or sequential PNG decoding.
+            thumbnail = pyvips.Image.thumbnail_source(
+                reader, side, height=side, size="down", option_string="fail_on=truncated"
+            )
+            rgb = thumbnail.colourspace("srgb").cast("uchar")
+            mode = "RGBA" if rgb.hasalpha() else "RGB"
+            return Image.frombytes(mode, (rgb.width, rgb.height), bytes(rgb.write_to_memory())).convert(
+                "RGBA"
+            )
+        except pyvips.Error as exc:
             raise ImageInputError("The image could not be decoded.") from exc
 
 
 def preprocess_image(source):
     rgba = decode_image(source)
-    rgba.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
     alpha = np.asarray(rgba.getchannel("A"))
     intensity = np.asarray(rgba.convert("L"))
     # Transparent drawings may contain either black or white ink.

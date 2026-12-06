@@ -18,4 +18,4 @@ Với ảnh gửi lên website, pipeline đọc nội dung PNG/JPEG, ghép alpha
 - Chạy `python -m scripts.export_sample_images` để xuất lưới mẫu và hình tiền xử lý trên máy.
 - Pipeline lưu chỉ số baseline và augmented vào `results/experiments/<candidate>/split_indices.npz` và thống kê từng nhãn vào `results/metrics/dataset_statistics.json`.
 
-Để đánh giá bổ sung, thu chữ số từ nhiều người viết và giữ nhãn trước suy luận. Lưu riêng vào `datasets/custom/<digit>/`, ghi nguồn và điều kiện thu. Mẫu MNIST ở dải minh họa trên website được lấy từ fold train. Các ví dụ này không thuộc bộ ảnh tự thu thập.
+Để đánh giá bổ sung, thu chữ số từ nhiều người viết và giữ nhãn trước suy luận. Lưu riêng vào `datasets/custom/<digit>/`, ghi nguồn và điều kiện thu.

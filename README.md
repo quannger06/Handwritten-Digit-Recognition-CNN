@@ -19,7 +19,7 @@
 | Ảnh nhập và lịch sử | Xử lý trong trình duyệt; lưu metadata bằng IndexedDB trên thiết bị | Gửi ảnh tới máy chủ cục bộ; lưu metadata bằng SQLite |
 | Giao diện | Canvas, upload, bốn ảnh tiền xử lý, feature maps, thống kê và lịch sử | Cùng giao diện, kèm REST API và Swagger UI |
 
-Điểm test và độ trễ trong bảng được đo bằng Python. Demo hiển thị thời gian suy luận thực tế của thiết bị đang mở trang. Trình duyệt thực hiện nội suy ảnh bằng Canvas; điểm dự đoán trên ảnh tải lên có thể chênh nhẹ so với Pillow.
+Điểm test và độ trễ trong bảng được đo bằng Python. Demo hiển thị thời gian suy luận thực tế của thiết bị đang mở trang. Ảnh PNG và JPEG lớn được tự động thu nhỏ theo tỉ lệ trước khi nhận dạng. Demo dùng Canvas còn API dùng libvips và Pillow, nên điểm dự đoán có thể chênh nhẹ giữa hai bản.
 
 ## Khởi chạy bản đã huấn luyện
 
@@ -101,7 +101,7 @@ Mở [bản xem thử](http://127.0.0.1:8080). Khi chọn checkpoint mới, ch�
 
 | Thư mục | Thành phần |
 |---|---|
-| `src/`, `scripts/` | PyTorch, Torchvision, NumPy, Pillow, huấn luyện, suy luận, pipeline |
+| `src/`, `scripts/` | PyTorch, Torchvision, NumPy, libvips, Pillow, huấn luyện, suy luận, pipeline |
 | `datasets/` | MNIST dạng IDX và thư mục ảnh tự thu thập |
 | `models/` | Checkpoint tốt nhất, checkpoint cuối và metadata của cấu hình được chọn |
 | `results/experiments/` | Hai thí nghiệm riêng, chỉ số chia tập, checkpoint và lịch sử |

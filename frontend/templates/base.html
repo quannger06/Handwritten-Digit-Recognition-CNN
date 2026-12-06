@@ -6,7 +6,7 @@
 <script src="/static/js/app.js" defer></script>{% block scripts %}{% endblock %}</head>
 <body>{{ symbols() }}<a class="skip" href="#main">Skip to content</a>
 <header><div class="header-inner"><a class="brand" href="/"><span class="brand-icon">{{ icon('mark') }}</span>DigitVision <b>AI</b></a>
-<nav aria-label="Main navigation">{% for key, name, href in [('recognition','Recognition','/'),('architecture','Model Architecture','/architecture'),('statistics','Statistics','/statistics'),('history','History','/history'),('about','About','/about')] %}<a href="{{ href }}" {% if page==key %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+<nav aria-label="Main navigation">{% for key, name, href in [('recognition','Recognition','/'),('architecture','Architecture','/architecture'),('statistics','Statistics','/statistics'),('history','History','/history'),('about','About','/about')] %}<a href="{{ href }}" {% if page==key %}aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
 <div class="utilities"><span id="health" class="health" role="status">Checking model</span><button class="theme" id="theme" aria-label="Toggle dark mode" title="Switch theme">{{ icon('sun') }}</button></div></div></header>
 <main id="main">{% block body %}{% endblock %}</main>
-<footer><span>DigitVision AI</span><span>Handwritten Digit Recognition Using Convolutional Neural Networks</span><a href="/docs">API documentation ↗</a></footer></body></html>
+<footer><a href="/docs">API documentation</a></footer></body></html>

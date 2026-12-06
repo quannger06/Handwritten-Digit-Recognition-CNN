@@ -6,8 +6,8 @@ Từ gốc dự án, chạy `.\.venv\Scripts\python.exe -m uvicorn app:app --hos
 
 ## Nhận dạng
 
-1. Ở **Draw digit**, viết một chữ số trong vùng chấm. Con trượt **Stroke** chỉnh độ dày cho nét kế tiếp. **Undo** bỏ nét cuối, **Clear Canvas** xóa các nét đang vẽ.
-2. Hoặc chọn **Upload Image** rồi chọn hoặc kéo thả một ảnh PNG/JPEG. Xem ảnh trước khi bấm **Recognize Digit**. Bấm **Remove Image** dưới ảnh để xóa lựa chọn và kết quả đang hiển thị. Bạn có thể chọn lại cùng tệp. Ứng dụng nhận ảnh đến 12 megapixel, không đặt giới hạn dung lượng tệp.
+1. Ở **Draw**, viết một chữ số trong vùng chấm. Con trượt **Stroke** chỉnh độ dày cho nét kế tiếp. **Undo** bỏ nét cuối, **Clear** xóa các nét đang vẽ.
+2. Hoặc chọn **Upload Image** rồi chọn hoặc kéo thả một ảnh PNG/JPEG. Xem ảnh trước khi bấm **Recognize Digit**. Bấm **Remove Image** dưới ảnh để xóa lựa chọn và kết quả đang hiển thị. Bạn có thể chọn lại cùng tệp. Ứng dụng tự thu nhỏ ảnh lớn và giữ đúng tỉ lệ trước khi nhận dạng.
 3. Đọc **Predicted digit**, **Confidence** và **Inference time**. Biểu đồ liệt kê đủ lớp 0–9. Nên xem lại hình đầu vào nếu confidence dưới 75%; ngưỡng này là gợi ý giao diện.
 4. Xem bốn ảnh từ original, grayscale, cropped đến final 28×28. Nếu final chứa bóng, viền giấy hoặc nhiều nét ngoài ý muốn, hãy crop sát hơn và chụp lại với nền đều.
 
@@ -20,7 +20,6 @@ Từ gốc dự án, chạy `.\.venv\Scripts\python.exe -m uvicorn app:app --hos
 | Model Not Available | Thiếu hoặc lỗi checkpoint | Chạy pipeline ở gốc dự án rồi khởi động lại Uvicorn |
 | Not evaluated yet | Thiếu kết quả tương ứng checkpoint | Chạy `python -m src.evaluate` sau khi đã chọn model |
 | No digit found | Ảnh trống hoặc nét quá nhạt | Vẽ lại một chữ số tương phản với nền |
-| 413 | Ảnh vượt 12 megapixel | Crop ảnh hoặc giảm độ phân giải rồi xuất lại PNG/JPEG |
 | 415 / 422 | Sai định dạng hoặc ảnh lỗi | Kiểm tra nội dung thật của file, xuất lại từ ứng dụng ảnh |
 
 Có thể chạy từ terminal bằng `python -m src.predict "duong-dan/so-viet-tay.png"`. CLI trả JSON và không lưu lịch sử web. Phạm vi demo là một chữ số cô lập trên mỗi ảnh. Accuracy đo trên MNIST không dùng để suy ra độ chính xác cho ảnh chụp điện thoại.

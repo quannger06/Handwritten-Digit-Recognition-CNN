@@ -1,11 +1,11 @@
 {% extends 'base.html' %}{% block title %}Model architecture{% endblock %}{% block scripts %}<script defer src="/static/js/architecture.js"></script>{% endblock %}{% block body %}
-<section class="hero"><div><h1>Model architecture</h1><p>Follow one grayscale digit through the network. Shapes omit the batch dimension.</p></div><div class="number-chip"><strong>{{ '{:,}'.format(structure.parameters) }}</strong><span>trainable parameters</span></div></section>
-<section class="card"><div class="card-head"><span class="tile">{{ icon('chip') }}</span><h2>DigitCNN forward pass</h2></div>
+<section class="hero"><div><h1>Model architecture</h1></div><div class="number-chip"><strong>{{ '{:,}'.format(structure.parameters) }}</strong><span>trainable parameters</span></div></section>
+<section class="card"><div class="card-head"><span class="tile">{{ icon('chip') }}</span><h2>Network layers</h2></div>
 <ol class="flow"><li><span class="step"></span><strong>Grayscale input</strong><code>1 × 28 × 28</code><p>Normalized pixel intensities enter the first convolution.</p></li>
 {% set notes={'Conv2d':'Slide learned 3 × 3 filters over the feature maps. Padding preserves spatial size.','ReLU':'Keep positive activations and replace negative values with zero.','MaxPool2d':'Retain the strongest response in each 2 × 2 window.','Flatten':'Arrange the feature maps in a single vector.','Linear':'Combine the incoming activations with learned weights and biases.','Dropout':'Randomly mask activations during training. All activations pass during inference.'} %}
 {% for layer in structure.layers %}<li><span class="step"></span><strong>{{ layer.name }}</strong><code>{{ layer.output|join(' × ') }}</code><p>{{ notes[layer.name] }} <span>{{ layer.configuration }} · {{ '{:,}'.format(layer.parameters) }} parameters</span></p></li>{% endfor %}</ol>
 <p class="card-note">The ten final logits correspond to digits 0–9. Inference applies softmax to display their scores.</p></section>
-<section class="card article stage-card"><h2>Feature maps</h2><p>Upload one digit to inspect the activations after each convolution and ReLU. Brighter pixels indicate stronger responses within that channel. Channels run from left to right, then top to bottom.</p>
-<label for="mapFile">Digit image (PNG or JPEG)</label> <input id="mapFile" type="file" accept="image/png,image/jpeg">
+<section class="card article stage-card"><h2>Feature maps</h2><p>Brighter pixels show a stronger response within each channel.</p>
+<label class="file-action map-picker">{{ icon('upload') }} Choose image<input class="file-overlay" id="mapFile" type="file" accept="image/png,image/jpeg" aria-label="Choose a PNG or JPEG digit image"></label>
 <button type="button" id="removeMapFile" hidden>{{ icon('clear') }} Remove Image</button>
 <p id="mapStatus" role="status"></p><div class="charts" id="mapImages"></div></section>{% endblock %}

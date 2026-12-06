@@ -51,7 +51,7 @@ def build(destination):
     def relative(match):
         attr, route = match.groups()
         url = routes.get(route, route.lstrip("/"))
-        if attr == "src" and url.endswith(".js"):
+        if (attr == "src" and url.endswith(".js")) or (attr == "href" and url.endswith(".css")):
             source = FRONT / url.replace("runtime/", "pages/", 1)
             url += "?v=" + hashlib.sha256(source.read_bytes()).hexdigest()[:12]
         return f'{attr}="{url}"'
@@ -78,7 +78,7 @@ def build(destination):
     }
     (destination / "experiment.json").write_text(json.dumps(payload), encoding="utf-8")
     (destination / ".nojekyll").touch()
-    print(f"Built {len(STAGES)} static pages in {destination}")
+    print(f"Built {len(STAGES)} static pages in {destination.name}")
 
 
 if __name__ == "__main__":

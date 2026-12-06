@@ -66,10 +66,18 @@ def test_invalid_requests(client, drawing):
     assert client.get("/api/history").json()["total"] == 0
 
 
-def test_large_dimensions(client):
+@pytest.mark.parametrize(("fmt", "endpoint"), [("JPEG", "/api/predict"), ("PNG", "/api/feature-maps")])
+def test_high_resolution_digit(client, drawing, fmt, endpoint):
     buf = BytesIO()
-    Image.new("1", (4000, 3001)).save(buf, format="PNG")
-    assert client.post("/api/predict", files={"file": ("large.png", buf.getvalue())}).status_code == 413
+    with Image.open(BytesIO(drawing)) as image:
+        image.convert("L").resize((6000, 4000)).save(buf, format=fmt)
+    buf.seek(0)
+    reply = client.post(endpoint, files={"file": ("digit." + fmt.lower(), buf, "image/" + fmt.lower())})
+    assert reply.status_code == 200, reply.text
+    if fmt == "JPEG":
+        assert len(reply.json()["probabilities"]) == 10
+    else:
+        assert len(reply.json()["blocks"]) == 2
 
 
 @pytest.mark.parametrize("endpoint", ["/api/predict", "/api/feature-maps"])

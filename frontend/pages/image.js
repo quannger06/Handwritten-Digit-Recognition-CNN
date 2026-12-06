@@ -30,11 +30,15 @@ const DigitVisionImage = (() => {
     if (!png && !(header[0]===255 && header[1]===216 && header[2]===255)) throw Error("Choose a PNG or JPEG image.");
     let bitmap;
     try { bitmap = await createImageBitmap(file); } catch { throw Error("The selected image could not be decoded."); }
-    if (bitmap.width*bitmap.height>12000000) { bitmap.close(); throw Error("Image exceeds 12 megapixels."); }
     const ratio = Math.min(1,1024/Math.max(bitmap.width,bitmap.height));
     const w=Math.max(1,Math.round(bitmap.width*ratio)), h=Math.max(1,Math.round(bitmap.height*ratio));
     const original=canvas(w,h), ctx=original.getContext("2d",{willReadFrequently:true});
-    ctx.drawImage(bitmap,0,0,w,h); bitmap.close();
+    try {
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(bitmap,0,0,w,h);
+    } finally {
+      bitmap.close();
+    }
     const rgba=ctx.getImageData(0,0,w,h);
     const gray=new Uint8Array(w*h), opaque=new Uint32Array(256), edge=new Uint32Array(256);
     let count=0, transparent=false, edgeCount=0;
