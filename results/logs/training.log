@@ -1,0 +1,11 @@
+Device: cuda | Training samples: 54000 | Validation samples: 6000 | Model parameters: 105866
+Epoch 1 | Training loss 0.36209 accuracy 0.8862 | Validation loss 0.07688 accuracy 0.9785 | 4.70 s
+Epoch 2 | Training loss 0.13782 accuracy 0.9581 | Validation loss 0.05223 accuracy 0.9858 | 3.31 s
+Epoch 3 | Training loss 0.10844 accuracy 0.9676 | Validation loss 0.04550 accuracy 0.9880 | 3.52 s
+Epoch 4 | Training loss 0.09255 accuracy 0.9727 | Validation loss 0.04456 accuracy 0.9885 | 3.00 s
+Epoch 5 | Training loss 0.07988 accuracy 0.9765 | Validation loss 0.03528 accuracy 0.9903 | 2.94 s
+Epoch 6 | Training loss 0.07370 accuracy 0.9777 | Validation loss 0.04023 accuracy 0.9902 | 3.52 s
+Epoch 7 | Training loss 0.06543 accuracy 0.9804 | Validation loss 0.03554 accuracy 0.9897 | 3.30 s
+Epoch 8 | Training loss 0.06337 accuracy 0.9802 | Validation loss 0.03299 accuracy 0.9923 | 3.72 s
+Epoch 9 | Training loss 0.05761 accuracy 0.9831 | Validation loss 0.03765 accuracy 0.9920 | 3.19 s
+Epoch 10 | Training loss 0.05602 accuracy 0.9836 | Validation loss 0.03225 accuracy 0.9918 | 3.14 s

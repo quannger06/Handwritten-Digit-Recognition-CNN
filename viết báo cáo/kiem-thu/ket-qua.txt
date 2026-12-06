@@ -1,0 +1,25 @@
+KIỂM THỬ PHIÊN BẢN NỘP BÀI
+Ngày đối chiếu: 06/12/2026
+Phiên bản mã nguồn: 85b843738afefc57e29cf415ba6d6d300f7c9c04
+
+1. Bộ kiểm thử Python
+   Lệnh: python -m pytest -q --disable-warnings
+   Kết quả ghi nhận: 50 passed, 2 warnings in 4.95s
+   Hai trường hợp ảnh 6.000 × 4.000 pixel (24 MP) kiểm tra endpoint nhận dạng
+   bằng JPEG và endpoint tạo feature map bằng PNG. Cả hai đều trả HTTP 200.
+
+2. Kiểm tra mã nguồn
+   Lệnh: python -m ruff check .
+   Kết quả: All checks passed!
+
+3. Đối chiếu kết quả của PyTorch và JavaScript
+   Lệnh: python -m scripts.check_browser_model
+   Hai bản chọn cùng lớp cho 100/100 tensor đầu vào chung, 10 ảnh mỗi chữ số.
+   Chênh lệch xác suất tuyệt đối lớn nhất: 4,497719 × 10⁻⁷.
+
+4. Tương tác trên GitHub Pages sau triển khai
+   Ảnh JPEG 8.000 × 6.000 pixel và PNG 4.000 × 4.000 pixel (16.009.241 byte)
+   đều được nhận thành số 7. Đã thử xóa ảnh và kết quả, chọn lại cùng tệp,
+   kéo thả, xem feature map và kiểm tra giao diện ở chiều rộng 375 pixel.
+   Hai ảnh là các bản phóng lớn của cùng một mẫu chữ số 7, dùng để kiểm tra
+   chức năng tải tệp lớn. Độ chính xác phân loại được đo riêng trên MNIST.

@@ -1,0 +1,174 @@
+{
+  "run_id": "8c45b0593e4441c5908e49d6a0dfc740",
+  "best_epoch": 8,
+  "samples": 10000,
+  "correct": 9923,
+  "incorrect": 77,
+  "accuracy": 0.9923,
+  "macro": {
+    "precision": 0.9921825890075816,
+    "recall": 0.9922652062071611,
+    "f1-score": 0.9922101734400581,
+    "support": 10000.0
+  },
+  "weighted": {
+    "precision": 0.9923197484455683,
+    "recall": 0.9923,
+    "f1-score": 0.9922965001605598,
+    "support": 10000.0
+  },
+  "test_loss": 0.023773197935824282,
+  "confusion_matrix": [
+    [
+      978,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1132,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1028,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1005,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      974,
+      0,
+      1,
+      0,
+      2,
+      5
+    ],
+    [
+      1,
+      0,
+      0,
+      2,
+      0,
+      888,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      2,
+      0,
+      0,
+      1,
+      4,
+      945,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      7,
+      0,
+      2,
+      0,
+      0,
+      1015,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      2,
+      1,
+      0,
+      1,
+      0,
+      0,
+      968,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      7,
+      5,
+      0,
+      0,
+      5,
+      990
+    ]
+  ],
+  "common_errors": [
+    {
+      "actual": 7,
+      "predicted": 2,
+      "count": 7
+    },
+    {
+      "actual": 9,
+      "predicted": 4,
+      "count": 7
+    },
+    {
+      "actual": 4,
+      "predicted": 9,
+      "count": 5
+    },
+    {
+      "actual": 9,
+      "predicted": 5,
+      "count": 5
+    },
+    {
+      "actual": 9,
+      "predicted": 8,
+      "count": 5
+    }
+  ],
+  "cpu_inference_ms": 0.27029765624320135,
+  "latency_protocol": "1 CPU thread; 32 warmups; 256 single-image forwards; preprocessing excluded",
+  "parameters": 105866,
+  "checkpoint_bytes": 1292538
+}

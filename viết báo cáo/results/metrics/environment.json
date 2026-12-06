@@ -1,0 +1,27 @@
+﻿{
+    "python":  "3.10.11",
+    "os":  "Windows-10-10.0.26200-SP0",
+    "cpu":  "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "ram_GiB":  15.63,
+    "gpu":  "NVIDIA GeForce RTX 4050 Laptop GPU, 581.29, 6141 MiB",
+    "cuda_available":  true,
+    "torch_cuda":  "12.6",
+    "packages":  {
+                     "pip":  "26.3",
+                     "torch":  "2.7.1+cu126",
+                     "torchvision":  "0.22.1+cu126",
+                     "numpy":  "2.2.6",
+                     "pillow":  "12.3.0",
+                     "matplotlib":  "3.10.9",
+                     "seaborn":  "0.13.2",
+                     "pandas":  "2.3.3",
+                     "scikit-learn":  "1.7.2",
+                     "fastapi":  "0.162.5",
+                     "uvicorn":  "0.54.0",
+                     "jinja2":  "3.1.6",
+                     "python-multipart":  "0.0.32",
+                     "pytest":  "9.2.0",
+                     "httpx":  "0.28.1",
+                     "ruff":  "0.17.6"
+                 }
+}

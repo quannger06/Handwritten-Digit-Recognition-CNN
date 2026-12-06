@@ -24,6 +24,8 @@ flowchart TD
 
 ## Huấn luyện và bàn giao
 
+Sơ đồ trên mô tả luồng huấn luyện và ứng dụng FastAPI cục bộ. Bản GitHub Pages tải trọng số float32 đã xuất từ cùng checkpoint, dùng Canvas để xử lý ảnh, chạy CNN bằng JavaScript và ghi lịch sử vào IndexedDB của trình duyệt. Ở chế độ trực tuyến này, ảnh được xử lý ngay trên thiết bị của người dùng.
+
 `src/dataset.py` đọc dữ liệu thật và tạo hai Subset từ cùng một hoán vị. Training loader xáo trộn theo generator riêng. Training và validation cùng chuẩn hóa. Chỉ cấu hình augmented mới biến đổi hình học ngẫu nhiên trong vòng huấn luyện. Tệp `split_indices.npz` lưu toàn bộ chỉ số. `last_model.pth` giữ Adam, RNG và lịch sử để tiếp tục ở ranh giới epoch. Pipeline so sánh ứng viên trước khi gọi evaluator.
 
 ## Mạng và yêu cầu HTTP

@@ -17,4 +17,4 @@
 
 ## Git
 
-Dự án dùng repository cục bộ, nhánh chính `main`. Có thể tích hợp trên `develop` và dùng `feature/ai-model`, `feature/dataset-evaluation`, `feature/web-application` cho ba mảng. Mỗi người tự commit thay đổi thật. Dữ liệu, môi trường, SQLite và trọng số được loại khỏi Git. Nếu chuyển máy bằng Git, dựng và chạy lại pipeline hoặc chuyển checkpoint đáng tin cậy của nhóm qua kênh riêng.
+Nhánh `main` của kho GitHub công khai chứa mã nguồn và trọng số suy luận dùng trên web. Nhánh `gh-pages` chứa bản demo đã dựng. Hướng dẫn khôi phục checkpoint để chạy FastAPI trên máy khác nằm trong [README](../README.md). Nhóm điền tên, mã sinh viên và phần đã thực hiện theo đóng góp thực tế.

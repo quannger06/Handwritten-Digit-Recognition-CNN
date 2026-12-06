@@ -1,5 +1,7 @@
 # DigitVision AI
 
+Để tiếp nhận đồ án hoặc viết báo cáo cuối kỳ, bắt đầu từ [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Tệp này dẫn tới mã nguồn, dữ liệu, checkpoint, bảng số liệu và từng biểu đồ. Nhóm cũng có thể tải [gói tư liệu viết báo cáo](viết%20báo%20cáo.zip).
+
 **Nhận dạng một chữ số viết tay ngay trong trình duyệt.** Mở demo, viết số từ 0 đến 9 hoặc tải ảnh PNG/JPEG rồi chọn **Recognize Digit** để xem dự đoán, ảnh đầu vào 28 × 28 và điểm của cả mười lớp. [Mở demo trực tuyến](https://quannger06.github.io/Handwritten-Digit-Recognition-CNN/)
 
 Đây là đồ án *Handwritten Digit Recognition Using CNN* cho nhóm ba sinh viên. Mạng PyTorch được huấn luyện từ đầu trên MNIST. Checkpoint được chọn ở epoch 8 theo validation accuracy, nhận đúng **9.923/10.000** ảnh test với **105.866** tham số. [Dashboard thực nghiệm](https://quannger06.github.io/Handwritten-Digit-Recognition-CNN/statistics.html) · [Ma trận nhầm lẫn](results/figures/confusion_matrix.png)
@@ -23,10 +25,9 @@
 
 ## Khởi chạy bản đã huấn luyện
 
-Mở PowerShell tại thư mục chứa `app.py`. Với bản clone mới, cài môi trường theo hướng dẫn bên dưới. Lệnh đầu khôi phục checkpoint suy luận từ trọng số đã công bố trong Git và giữ nguyên checkpoint hiện có.
+Mở PowerShell tại thư mục chứa `app.py`. Bản clone có sẵn checkpoint đã huấn luyện. Cài môi trường theo hướng dẫn bên dưới, sau đó khởi động ứng dụng. Nếu cần khôi phục một checkpoint suy luận bị thiếu, chạy `python -m scripts.restore_web_checkpoint`.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.restore_web_checkpoint
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 

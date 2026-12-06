@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tư liệu viết báo cáo · Nhận dạng chữ số viết tay bằng CNN</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.55 "Segoe UI", Arial, sans-serif; color: #172d36; background: #f1f4f3; }
+    * { box-sizing: border-box; }
+    body { max-width: 1000px; margin: 0 auto; background: white; padding: clamp(20px,5vw,64px); }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font: 600 clamp(32px,5vw,50px)/1.12 Georgia, serif; max-width: 740px; margin: 0 0 16px; }
+    h2 { margin: 0 0 14px; font-size: 24px; }
+    h3 { margin: 22px 0 6px; font-size: 18px; }
+    header, section { padding: 0 0 25px; margin: 0 0 26px; border-bottom: 1px solid #d8e2df; }
+    a { color: #10584e; text-underline-offset: 3px; }
+    nav { display: flex; flex-wrap: wrap; gap: 7px 20px; }
+    p { margin: 8px 0 12px; }
+    li { margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    td, th { padding: 9px 10px; border-bottom: 1px solid #d8e2df; text-align: left; vertical-align: top; }
+    th { background: #edf4f1; }
+    figure { margin: 12px 0; }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption, footer { font-size: 14px; color: #3a5056; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 650px) { .pair { grid-template-columns: 1fr; gap: 2px; } td,th { padding: 7px 5px; } }
+    @media print { :root { background: white; } body { max-width: none; padding: 0; } nav { display: none; } h2,h3 { break-after: avoid; } figure,tr { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Nhận dạng chữ số viết tay bằng CNN</h1>
+  <p>Tư liệu viết báo cáo cuối kỳ của nhóm DigitVision AI. <a href="README.md">README gốc trên GitHub, bản lưu trong thư mục</a> giới thiệu toàn bộ đồ án. <a href="docs/EXPERIMENT_REPORT.md">Báo cáo thực nghiệm của nhóm</a> có phương pháp, bảng kết quả và phân tích lỗi bằng tiếng Anh.</p>
+  <nav aria-label="Mục lục"><a href="#chuong">Đề cương và phân công</a><a href="#ket-qua">Số liệu thực nghiệm</a><a href="#hinh">Hình đưa vào báo cáo</a><a href="#nguon">Nguồn trích dẫn</a></nav>
+</header>
+<main>
+<section id="chuong">
+  <h2>Đề cương và phân công gợi ý</h2>
+  <table>
+    <thead><tr><th scope="col">Phần viết</th><th scope="col">Nội dung và tư liệu</th></tr></thead>
+    <tbody>
+      <tr><td>Mở đầu · Cả nhóm</td><td>Nêu bài toán phân loại một chữ số từ 0 đến 9, mục tiêu đạt ít nhất 98% trên MNIST và thiết kế mô hình dưới 150.000 tham số. <a href="docs/PROJECT_OVERVIEW.md">Tổng quan đồ án</a></td></tr>
+      <tr><td>Dữ liệu · Thành viên 2</td><td>Mô tả nguồn MNIST, chia tập, chuẩn hóa và cách đưa một ảnh tải lên về kích thước 28 × 28. <a href="docs/DATASET_DOCUMENTATION.md">Tài liệu dữ liệu</a> · <a href="ma-nguon/src/preprocessing.py">Mã tiền xử lý ảnh</a></td></tr>
+      <tr><td>Mô hình và huấn luyện · Thành viên 1</td><td>Trình bày hai khối tích chập, cách tính số tham số và tiêu chí chọn epoch. So sánh hai cấu hình trên cùng tập validation. <a href="docs/CNN_EXPLANATION.md">Giải thích CNN</a> · <a href="docs/TRAINING_GUIDE.md">Quy trình huấn luyện</a> · <a href="ma-nguon/src/model.py">Định nghĩa mạng</a></td></tr>
+      <tr><td>Thực nghiệm · Thành viên 2</td><td>Đưa bảng kết quả test, giải thích ít nhất một cặp chữ số hay nhầm, đối chiếu với ảnh và nhãn gốc. <a href="results/metrics/classification_report.csv">Điểm theo từng lớp</a> · <a href="results/metrics/misclassifications.csv">Danh sách ảnh dự đoán sai</a></td></tr>
+      <tr><td>Ứng dụng và kiểm thử · Thành viên 3</td><td>Trình bày luồng từ ảnh đến kết quả. GitHub Pages chạy mô hình ngay trong trình duyệt và lưu lịch sử bằng IndexedDB. Bản FastAPI dùng PyTorch và SQLite. <a href="docs/SYSTEM_ARCHITECTURE.md">Kiến trúc</a> · <a href="docs/API_DOCUMENTATION.md">API</a> · <a href="docs/USER_GUIDE.md">Thao tác demo</a> · <a href="kiem-thu/ket-qua.txt">Kết quả kiểm thử</a></td></tr>
+      <tr><td>Kết luận · Cả nhóm</td><td>Đối chiếu với hai mục tiêu ban đầu. Thảo luận ảnh nhiều chữ số, bóng đổ, nét khác MNIST và cách thiết kế phép thử với người viết mới. Điền tên, mã sinh viên và đóng góp thực tế. <a href="docs/TEAM_ASSIGNMENT.md">Bảng phân công tham khảo</a></td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="ket-qua">
+  <h2>Số liệu thực nghiệm</h2>
+  <p>MNIST có 60.000 ảnh huấn luyện chính thức. Với seed 42, nhóm dùng 54.000 ảnh để học và 6.000 ảnh để chọn mô hình. Tập test chính thức gồm 10.000 ảnh. <a href="results/metrics/dataset_statistics.json">Số lượng ảnh từng lớp, từng tập</a></p>
+  <h3>Chọn mô hình trên 6.000 ảnh validation</h3>
+  <p>Cùng một mạng có 105.866 tham số, dùng Adam, learning rate 0,001, batch 64, dropout 0,25. Cả hai cấu hình chạy 10 epoch. Cấu hình tăng cường dữ liệu xoay, dịch và thay đổi tỉ lệ ảnh huấn luyện.</p>
+  <table>
+    <thead><tr><th scope="col">Cấu hình</th><th scope="col">Epoch được chọn</th><th scope="col">Validation accuracy</th><th scope="col">Validation loss</th></tr></thead>
+    <tbody><tr><td>Cơ sở</td><td>9</td><td>98,9833%</td><td>0,04327</td></tr><tr><td>Tăng cường dữ liệu</td><td>8</td><td>99,2333%</td><td>0,03299</td></tr></tbody>
+  </table>
+  <p>Tăng cường dữ liệu giúp mô hình nhận đúng thêm 15 ảnh validation trong lần chạy này, tương ứng 0,25 điểm phần trăm. Nhóm chọn checkpoint ở epoch 8 để đánh giá cuối. <a href="results/metrics/experiment_summary.csv">Bảng so sánh gốc</a> · <a href="results/experiments/baseline/training_history.csv">Lịch sử cấu hình cơ sở</a> · <a href="results/experiments/augmented/training_history.csv">Lịch sử cấu hình tăng cường</a></p>
+  <h3>Đánh giá cuối trên 10.000 ảnh test</h3>
+  <p><strong>Mô hình nhận đúng 9.923 ảnh và sai 77 ảnh.</strong> Accuracy đạt 99,23%, Macro F1 đạt 99,22% và cross-entropy loss là 0,02377. Ở hai ô ngoài đường chéo có số lỗi lớn nhất, 7 ảnh số 7 bị đoán thành 2 và 7 ảnh số 9 bị đoán thành 4. Đọc nhãn thật theo hàng, nhãn dự đoán theo cột. <a href="results/metrics/evaluation_results.json">Kết quả và ma trận gốc</a></p>
+  <p>Suy luận trung bình mất 0,270 ms cho một ảnh đã chuẩn hóa trên một luồng CPU. Phép đo gồm 32 lượt làm nóng và 256 lượt đo. Thời gian người dùng chờ trên web còn gồm giải mã, tiền xử lý và hiển thị. Độ chính xác trên ảnh chụp của người dùng cần được đo riêng bằng ảnh có nhãn. <a href="results/metrics/environment.json">Môi trường đo</a> · <a href="ma-nguon/src/evaluate.py">Mã đánh giá</a></p>
+</section>
+<section id="hinh">
+  <h2>Hình đưa vào báo cáo</h2>
+  <div class="pair">
+    <figure><a href="results/figures/confusion_matrix.png"><img src="results/figures/confusion_matrix.png" alt="Ma trận nhầm lẫn của mười chữ số"></a><figcaption>Ma trận nhầm lẫn trên tập test MNIST. Các ô ngoài đường chéo thể hiện những lần dự đoán sai.</figcaption></figure>
+    <figure><a href="minh-hoa/ket-qua-nhan-dang.png"><img src="minh-hoa/ket-qua-nhan-dang.png" alt="Giao diện nhận dạng số 7 từ ảnh tải lên"></a><figcaption>Demo nhận dạng số 7 từ ảnh JPEG 48 MP. Thời gian trên ảnh là của lần thao tác trong trình duyệt.</figcaption></figure>
+  </div>
+  <ul>
+    <li><strong>Dữ liệu và tiền xử lý.</strong> <a href="results/figures/dataset_samples.png">Mẫu chữ số có nhãn</a> · <a href="results/figures/class_distribution.png">Phân bố lớp</a> · <a href="results/figures/preprocessing_comparison.png">Các bước xử lý ảnh</a></li>
+    <li><strong>Huấn luyện.</strong> <a href="results/figures/training_accuracy.png">Accuracy theo epoch</a> · <a href="results/figures/training_loss.png">Loss theo epoch</a></li>
+    <li><strong>Đánh giá.</strong> <a href="results/figures/precision_recall_f1.png">Precision, recall và F1 từng lớp</a> · <a href="results/figures/misclassified_samples.png">Ví dụ dự đoán sai</a> · <a href="results/figures/prediction_samples.png">Ví dụ dự đoán trên tập test</a></li>
+    <li><strong>Giao diện.</strong> <a href="minh-hoa/ve-chu-so.png">Vùng viết tay trên máy tính</a> · <a href="minh-hoa/tai-anh-tren-dien-thoai.png">Tải ảnh trên màn hình điện thoại</a></li>
+  </ul>
+</section>
+<section id="nguon">
+  <h2>Nguồn trích dẫn</h2>
+  <ul>
+    <li>Dữ liệu MNIST, cách tải và phân chia tập chính thức. <a href="https://docs.pytorch.org/vision/main/generated/torchvision.datasets.MNIST.html">Torchvision · MNIST</a></li>
+    <li>Phép tích chập hai chiều và hàm mất mát dùng để huấn luyện. <a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html">PyTorch · Conv2d</a> · <a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html">PyTorch · CrossEntropyLoss</a></li>
+    <li>Định nghĩa precision, recall, F1, support và cách lấy trung bình. <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html">scikit-learn · Classification report</a></li>
+    <li>Mã nguồn đầy đủ tại phiên bản dùng để bàn giao và website của nhóm. <a href="https://github.com/quannger06/Handwritten-Digit-Recognition-CNN/tree/85b843738afefc57e29cf415ba6d6d300f7c9c04">Mã nguồn</a> · <a href="https://quannger06.github.io/Handwritten-Digit-Recognition-CNN/">Demo công khai</a></li>
+  </ul>
+</section>
+</main>
+<footer>Tư liệu được đối chiếu ngày 06/12/2026. Các tệp trong thư mục có thể đọc ngoại tuyến. Để chạy lại dự án, dùng mã nguồn đầy đủ và lệnh trong README.</footer>
+</body></html>

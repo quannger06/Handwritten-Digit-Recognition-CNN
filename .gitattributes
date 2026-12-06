@@ -1,3 +1,7 @@
 *.f32 binary
 *.npz binary
 *.png binary
+*.pth binary
+*.gz binary
+*-ubyte binary
+*.zip binary
